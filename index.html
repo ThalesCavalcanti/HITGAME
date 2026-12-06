@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101210">
 <meta name="description" content="Conheça o HIIT GAME: entenda o método e avance por dez fases progressivas, ciclos e desafios.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-T4idVZ/0Rl7fq8Ssi1fSo6k6A4hcGlSPotjTWx2biT0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-m4LyFqHTFfTZPL5UTOrEeJIOj8RZ5dvXFJBYMIL7kY4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>HIIT GAME — Treine. Supere. Avance.</title>
 <style>
 :root{--bg:#101210;--surface:#191d19;--surface2:#202620;--line:#303830;--ink:#f3f5ef;--muted:#a7b0a3;--lime:#c7ff4a;--lime2:#98c92d;--orange:#ff9c68;--display:'Space Grotesk','Segoe UI',system-ui,sans-serif;--body:'DM Sans','Segoe UI',system-ui,sans-serif;--radius:18px}
@@ -33,6 +33,13 @@
 .timer-clock.urgent .timer{color:var(--orange)}
 .cycle-current .timer-clock{flex-basis:76px;width:76px}
 .cycle-current .timer-clock .timer{font-size:18px}
+.exercise-help{margin:0 0 4px}
+.exercise-help summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}
+.exercise-help summary::-webkit-details-marker{display:none}
+.exercise-help summary::after{content:'+';flex:0 0 auto;color:var(--lime);font:600 14px var(--display)}
+.exercise-help[open] summary::after{content:'-'}
+.exercise-help summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:3px}
+.exercise-help p{margin:7px 0 11px;color:var(--muted);font:400 11px/1.6 var(--body)}
 @keyframes timer-wobble{from{transform:rotate(-2deg) translateX(-1px)}to{transform:rotate(2deg) translateX(1px)}}
 @media(max-width:900px){.cycles{grid-template-columns:1fr}.cycle-current{grid-column:auto}.cycle:not(.cycle-current){transform:none;opacity:.5}}
 @media(max-width:600px){.cycle-current{padding:20px 17px}.cycle:not(.cycle-current){padding:13px 15px}.timer-clock{flex-basis:60px;width:60px}.cycle-current .timer-clock{flex-basis:68px;width:68px}}
@@ -72,6 +79,29 @@ const phases = [
  {name:'Intensidade',cycles:[['Afundo Jump','forte',9],['Mergulho','forte',8],['Agachamento Jump','forte',7]]},
  {name:'Desafio Burpee',cycles:[['Burpee','forte',5],['Burpee','forte',7],['Burpee','forte',10]]}
 ];
+
+const exerciseTips = {
+  'Polichinelo':'Salte abrindo as pernas e levando os braços acima da cabeça; volte à posição inicial. Para reduzir o impacto, alterne passos laterais.',
+  'Escalador':'Em prancha alta, leve um joelho de cada vez em direção ao peito, mantendo o tronco firme. Faça mais devagar se necessário.',
+  'Skipping':'Marche ou corra no lugar, elevando os joelhos alternadamente e movimentando os braços; comece com pouca altura.',
+  'Prancha ventral alternado':'Em prancha alta, mantenha o corpo alinhado e estenda uma perna para trás de cada vez, sem girar o quadril. Apoie os joelhos para facilitar.',
+  'Pike':'Parta da prancha alta, eleve o quadril formando um V invertido e retorne com controle, sem forçar os ombros ou a lombar.',
+  'Abdominal Running':'Deite e eleve levemente o tronco; alterne levar cada joelho em direção ao peito, mantendo o pescoço relaxado.',
+  'Polichinelo Jump':'Faça um polichinelo com salto e aterrisse suavemente, com os joelhos alinhados aos pés. Se preferir, faça a versão sem saltos.',
+  'Agachamento':'Afaste os pés na largura confortável, leve o quadril para trás e flexione os joelhos sem deixá-los cair para dentro; suba com controle.',
+  'Abdominal Supra':'Deite com os joelhos dobrados e eleve os ombros contraindo o abdômen; desça devagar sem puxar o pescoço.',
+  'Mergulho':'Apoie as mãos em uma superfície firme atrás de você; flexione os cotovelos em amplitude confortável e estenda-os para voltar, sem deixar os ombros afundarem.',
+  'Caranguejo':'Com as mãos atrás do corpo e os pés apoiados, eleve o quadril e avance alternando mão e pé opostos. Faça movimentos curtos e controlados.',
+  'Agachamento Jump':'Faça um agachamento e um salto baixo; aterrisse suavemente com os joelhos alinhados. Para reduzir impacto, retire o salto.',
+  'Abdominal Remador':'Deite com as pernas estendidas; traga os joelhos em direção ao peito enquanto eleva o tronco e retorne com controle.',
+  'Frankenstein':'Em pé, estenda os braços à frente e eleve uma perna de cada vez em direção à mão oposta, sem forçar a altura.',
+  'Apoio Solo + Escalador':'Em prancha alta, faça uma flexão adaptada se necessário e depois alterne levar os joelhos ao peito, mantendo o corpo firme.',
+  'Afundo':'Dê um passo para trás e flexione os joelhos mantendo o tronco ereto; volte e alterne as pernas. Use uma amplitude confortável.',
+  'Abdominal Vela':'Deite de costas com as pernas elevadas; contraia o abdômen para levantar levemente o quadril e desça devagar, sem embalar.',
+  'Meio Burpee':'Agache, apoie as mãos no chão, leve os pés para trás até a prancha e traga-os de volta; fique em pé sem saltar.',
+  'Afundo Jump':'Alterne afundos com um salto baixo e aterrisse suavemente. Para facilitar, faça afundos alternados sem saltar.',
+  'Burpee':'Agache, apoie as mãos no chão, leve os pés para a prancha, retorne e fique em pé. Faça passos em vez de saltos para reduzir impacto.'
+};
 
 /* ================= ESTADO ================= */
 const STORAGE_KEY = 'hiit-game-progress';
@@ -513,7 +543,7 @@ function renderDetail(){
     const timerValue = ts.preparing || ts.whistling ? '...' : ts.countdown ? String(ts.countdown) : ts.finished ? '00:00' : `00:${String(ts.seconds).padStart(2,'0')}`;
     const urgent = ts.running && !ts.countdown && !ts.preparing && !ts.whistling && ts.seconds <= 5;
     const controls = active ? `<div class="cycle-ctl"><div class="timer-label">${timerLabel}${ts.running||ts.seconds&&!ts.finished?` · REP ${ts.rep}/${c[2]}`:''}</div><div class="timer-row"><span class="timer-clock ${urgent?'urgent':''}" style="--timer-progress:${progress}%"><span class="timer">${timerValue}</span></span><div class="mini-actions">${ts.running?'<button type="button" class="small-btn" id="pauseBtn">Pausar</button>':ts.finished?'':`<button type="button" class="small-btn go" id="startBtn">${ts.seconds?'Retomar':'Iniciar'}</button>`}${ts.seconds&&!ts.finished&&!ts.running?'<button type="button" class="small-btn" id="restartTimer">Refazer</button>':''}</div></div>${ts.finished?'<div class="cycle-result"><button type="button" class="small-btn go" id="passBtn">Concluí sem quebra</button><button type="button" class="small-btn" id="breakBtn">Houve quebra</button></div>':''}</div>` : '';
-    return `<article class="cycle ${active?'cycle-current':''}"><div class="cycle-head"><h4>Ciclo ${i+1}</h4><span class="cycle-status ${done?'done':''}">${label}</span></div><div class="cycle-exercise">${esc(c[0])}</div><span class="level ${levelClass(c[1])} cycle-level">${esc(c[1])}</span><div class="cycle-stats"><span><small>REPETIÇÕES</small><b>${c[2]}</b></span><span><small>INTERVALO</small><b>30” ativo × 30” pausa</b></span></div>${controls}</article>`;
+    return `<article class="cycle ${active?'cycle-current':''}"><div class="cycle-head"><h4>Ciclo ${i+1}</h4><span class="cycle-status ${done?'done':''}">${label}</span></div><details class="exercise-help"><summary class="cycle-exercise">${esc(c[0])}</summary><p>${esc(exerciseTips[c[0]])}</p></details><span class="level ${levelClass(c[1])} cycle-level">${esc(c[1])}</span><div class="cycle-stats"><span><small>REPETIÇÕES</small><b>${c[2]}</b></span><span><small>INTERVALO</small><b>30” ativo × 30” pausa</b></span></div>${controls}</article>`;
   }).join('');
 
   const foot = passed
