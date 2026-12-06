@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101210">
+<meta name="description" content="Conheça o HIIT GAME: entenda o método e avance por dez fases progressivas, ciclos e desafios.">
+<title>HIIT GAME — Treine. Supere. Avance.</title>
+<style>
+:root{--bg:#101210;--surface:#191d19;--surface2:#202620;--line:#303830;--ink:#f3f5ef;--muted:#a7b0a3;--lime:#c7ff4a;--lime2:#98c92d;--orange:#ff9c68;--display:'Space Grotesk','Segoe UI',system-ui,sans-serif;--body:'DM Sans','Segoe UI',system-ui,sans-serif;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}button{font:inherit}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:4px}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.top{height:72px;border-bottom:1px solid #252b25;background:#121512ef;position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}.top-inner{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:34px;height:34px}.brand-name{font:700 18px/1 var(--display);letter-spacing:.12em}.brand-name span{color:var(--lime)}.nav{display:flex;gap:28px;color:#b7c0b2;font-size:12px;font-weight:600}.nav a:hover{color:var(--lime)}.top-right{display:flex;align-items:center;gap:12px}.xp-pill{border:1px solid #3a4532;border-radius:99px;padding:7px 12px;color:var(--lime);font:600 11px var(--display)}.reset{background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--muted);padding:7px 10px;font-size:11px;cursor:pointer}.reset:hover{color:var(--ink);border-color:#58614f}
+.hero{padding:74px 0 65px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:600px;height:600px;right:-270px;top:-310px;border:1px solid #c7ff4a1a;border-radius:50%;box-shadow:0 0 0 45px #c7ff4a08,0 0 0 100px #c7ff4a05;pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center;position:relative;z-index:1}.eyebrow{font:600 10px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:25px;height:1px;background:var(--lime)}h1,h2,h3,p{margin-top:0}.hero h1{font:700 clamp(48px,7.2vw,86px)/.94 var(--display);letter-spacing:-.075em;margin:20px 0 22px;max-width:650px}.hero h1 span{color:var(--lime)}.hero-copy{font-size:16px;line-height:1.75;color:#c2c9be;max-width:600px;margin:0}.hero-copy strong{color:var(--ink)}.hero-actions{display:flex;align-items:center;gap:18px;margin-top:27px}.btn{border:0;border-radius:9px;padding:12px 17px;background:var(--lime);color:#18200f;font:700 12px var(--display);cursor:pointer;transition:transform .2s,background .2s;display:inline-block}.btn:hover{transform:translateY(-2px);background:#d8ff87}.text-link{font-size:12px;color:#c5cbbf;font-weight:600}.text-link:hover{color:var(--lime)}.hero-side{border-left:1px solid #3c4639;padding:9px 0 9px 27px;max-width:390px}.side-label{font:600 10px var(--display);color:#84907f;letter-spacing:.16em;text-transform:uppercase;margin-bottom:19px}.side-definition{font:500 19px/1.4 var(--display);letter-spacing:-.02em;color:#e4e9df}.side-definition b{color:var(--lime);font-weight:600}.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;padding-top:19px;border-top:1px solid #303830}.metric b{display:block;font:600 21px var(--display);color:var(--lime)}.metric small{font-size:10px;color:var(--muted)}
+.intro{border-top:1px solid #262d26;border-bottom:1px solid #262d26;background:#141814;padding:54px 0 58px}.section-kicker{font:600 10px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}.section-title{font:600 clamp(26px,4vw,42px)/1.08 var(--display);letter-spacing:-.05em;margin:0 0 13px}.intro-lead{max-width:760px;color:#b7c0b4;font-size:14px;line-height:1.75;margin-bottom:30px}.intro-lead strong{color:var(--ink)}.concept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.concept{padding:17px 17px 18px;border:1px solid #303830;border-radius:12px;background:#191e19;min-height:120px}.concept .num{font:600 10px var(--display);color:var(--lime);letter-spacing:.12em}.concept h3{font:600 14px var(--display);margin:11px 0 5px}.concept p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}.difficulty{display:flex;gap:7px;align-items:center;margin-top:22px;color:var(--muted);font-size:11px}.level{border-radius:4px;padding:4px 8px;font:600 9px var(--display);letter-spacing:.07em;text-transform:uppercase}.light{color:#a9df51;background:#29351f}.medium{color:#ffd271;background:#3c3320}.hard{color:#ff9979;background:#40261e}
+.progress{padding:66px 0 56px}.progress-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:25px}.progress-head .section-title{margin-bottom:7px}.progress-sub{margin:0;color:var(--muted);font-size:12px}.progress-total{white-space:nowrap;text-align:right;color:var(--muted);font-size:10px}.progress-total b{display:block;color:var(--lime);font:600 22px var(--display)}.xp-track{height:5px;border-radius:10px;background:#2b322b;margin:0 0 24px;overflow:hidden}.xp-track span{display:block;height:100%;width:0;background:var(--lime);transition:width .4s}
+.phase-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.phase-card{position:relative;text-align:left;min-height:133px;padding:15px 14px;border-radius:13px;border:1px solid #333a32;background:#171b17;color:var(--ink);cursor:pointer;transition:transform .2s,border .2s,background .2s;overflow:hidden}.phase-card:hover:not(:disabled){transform:translateY(-3px);border-color:#67744f}.phase-card:disabled{opacity:.5;cursor:not-allowed}.phase-card.selected{border-color:var(--lime);background:linear-gradient(140deg,#26301e,#181d17)}.phase-card.complete{border-color:#536d30}.phase-card.bonus-card{border-style:dashed;border-color:#70513c;background:#211b17}.phase-index{display:flex;align-items:center;justify-content:space-between;color:var(--lime);font:600 9px var(--display);letter-spacing:.12em;text-transform:uppercase}.phase-card.bonus-card .phase-index{color:var(--orange)}.phase-name{display:block;font:600 15px/1.2 var(--display);margin:17px 0 5px}.phase-meta{display:block;font-size:10px;color:var(--muted)}.phase-mark{position:absolute;right:12px;bottom:10px;font:600 20px var(--display);color:#c7ff4a20}
+.phase-detail{margin-top:15px;border:1px solid #343c33;border-radius:16px;background:linear-gradient(120deg,#191e19,#161a16);overflow:hidden}.detail-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 23px;border-bottom:1px solid #303830}.detail-top h3{font:600 22px var(--display);letter-spacing:-.04em;margin:0}.detail-top p{font-size:11px;color:var(--muted);margin:4px 0 0}.cycles{display:grid;grid-template-columns:repeat(3,1fr)}.cycle{padding:20px 22px;border-right:1px solid #303830}.cycle:last-child{border-right:0}.cycle-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.cycle-head h4{font:600 12px var(--display);margin:0}.cycle-status{font:600 9px var(--display);color:#9aaa8b;text-transform:uppercase;letter-spacing:.08em}.cycle-status.done{color:var(--lime)}.cycle-exercise{font:600 15px var(--display);margin-bottom:4px}.cycle-level{display:inline-block;margin:2px 0 15px}.cycle-stats{display:flex;gap:18px;padding:10px 0;border-top:1px solid #303830;border-bottom:1px solid #303830}.cycle-stats small{display:block;color:var(--muted);font-size:9px}.cycle-stats b{font:600 12px var(--display)}.cycle-ctl{margin-top:14px}.timer-label{font:600 10px var(--display);color:var(--lime);letter-spacing:.08em;min-height:16px}.timer-row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:5px}.timer{font:600 25px var(--display);font-variant-numeric:tabular-nums}.mini-actions{display:flex;gap:6px}.small-btn{border:1px solid #4a5545;background:#222921;color:#e7ecdf;border-radius:7px;padding:7px 9px;font:600 10px var(--display);cursor:pointer}.small-btn:hover{border-color:var(--lime);color:var(--lime)}.small-btn.go{background:var(--lime);border-color:var(--lime);color:#18200f}.small-btn:disabled{opacity:.4;cursor:not-allowed}.cycle-result{display:flex;gap:7px;margin-top:10px}.cycle-result .small-btn{flex:1}.phase-foot{padding:14px 22px;background:#141814;border-top:1px solid #303830;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--muted);font-size:10px}.phase-foot strong{color:var(--ink)}.bonus-note{padding:21px 23px;display:flex;align-items:center;gap:20px}.bonus-icon{flex:0 0 44px;height:44px;border-radius:12px;border:1px solid #75533c;background:#33241c;color:var(--orange);display:grid;place-items:center;font-size:21px}.bonus-note h4{font:600 14px var(--display);margin:0 0 5px}.bonus-note p{color:var(--muted);font-size:11px;margin:0;line-height:1.7}.source-note{margin-top:20px;padding:13px 16px;border-left:2px solid #64774a;background:#151a15;color:#99a392;font-size:10px;line-height:1.6}
+.safety{margin:0 auto 60px;border:1px solid #353c32;border-radius:12px;padding:16px 18px;color:#aab3a5;font-size:10px;display:flex;gap:11px;line-height:1.65}.safety b{color:var(--ink)}.safety-mark{color:var(--lime);font-size:15px;line-height:1}.foot{border-top:1px solid #292f29;padding:21px 0 26px;color:#748071;font-size:10px}.toast{position:fixed;z-index:30;left:50%;bottom:24px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:var(--lime);color:#17200e;font:700 12px var(--display);padding:11px 16px;border-radius:9px;transition:all .25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.music-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;margin:0 0 18px;border:1px solid #35402e;border-radius:12px;background:linear-gradient(110deg,#1d241a,#191d19)}.music-copy{display:flex;align-items:center;gap:13px}.music-icon{width:35px;height:35px;border-radius:10px;background:#29351f;color:var(--lime);display:grid;place-items:center;font-size:17px}.music-copy strong{display:block;font:600 12px var(--display);color:var(--ink)}.music-copy small{display:block;margin-top:3px;color:var(--muted);font-size:10px}.music-toggle{flex:0 0 auto;border:1px solid #536444;border-radius:8px;background:#26301f;color:var(--lime);padding:8px 11px;font:600 10px var(--display);cursor:pointer}.music-toggle[aria-pressed="false"]{border-color:#454c43;background:#202420;color:#b7c0b2}.music-toggle:hover{border-color:var(--lime)}
+@media(max-width:900px){.hero-grid{gap:35px}.concept-grid{grid-template-columns:repeat(2,1fr)}.phase-grid{gap:7px}.phase-card{padding:12px 10px}.phase-name{font-size:13px}.phase-meta{font-size:9px}.cycles{grid-template-columns:1fr}.cycle{border-right:0;border-bottom:1px solid #303830;padding:17px 20px}.cycle:last-child{border-bottom:0}.cycle-ctl{max-width:430px}}
+@media(max-width:600px){.wrap{width:min(100% - 32px,520px)}.top{height:62px}.nav{display:none}.brand-name{font-size:16px}.xp-pill{font-size:10px;padding:6px 9px}.reset{font-size:10px;padding:6px 8px}.hero{padding:52px 0 43px}.hero-grid{grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(49px,15vw,70px);margin:16px 0}.hero-copy{font-size:14px}.hero-side{padding:5px 0 4px 17px;max-width:100%}.side-definition{font-size:16px}.hero-metrics{margin-top:15px;padding-top:13px}.metric b{font-size:18px}.intro{padding:40px 0}.intro-lead{font-size:13px}.concept-grid{grid-template-columns:1fr 1fr;gap:8px}.concept{min-height:137px;padding:14px 12px}.concept h3{font-size:13px}.concept p{font-size:10px}.difficulty{flex-wrap:wrap}.progress{padding:47px 0 39px}.progress-head{align-items:flex-start;flex-direction:column;gap:8px}.progress-total{text-align:left;display:flex;align-items:center;gap:8px}.music-panel{align-items:flex-start;padding:13px;gap:10px}.music-copy{align-items:flex-start;gap:9px}.music-copy small{max-width:220px;line-height:1.5}.music-toggle{padding:8px 9px;font-size:9px}.progress-total b{display:inline;font-size:18px}.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.phase-card{min-height:111px;padding:13px}.phase-name{font-size:14px;margin:13px 0 4px}.phase-card:last-child:nth-child(odd){grid-column:1/-1}.detail-top{padding:17px;align-items:flex-start}.detail-top h3{font-size:19px}.cycles{display:block}.cycle{padding:17px}.cycle-ctl{max-width:none}.phase-foot{padding:12px 15px;align-items:flex-start;flex-direction:column;gap:4px}.bonus-note{align-items:flex-start;padding:17px}.safety{margin-bottom:39px}.foot{padding-bottom:23px}}
+.cycles{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);align-items:stretch}
+.cycle{position:relative;transition:opacity .28s ease,transform .28s ease,border-color .28s ease,background .28s ease}
+.cycle:not(.cycle-current){opacity:.56;transform:scale(.94)}
+.cycle-current{grid-column:2;padding:24px;border:1px solid #596e37;border-radius:13px;background:linear-gradient(145deg,#252f1e,#181e17);box-shadow:0 12px 35px #0005,0 0 0 1px #c7ff4a12 inset}
+.cycle-current .cycle-head h4,.cycle-current .cycle-exercise{color:var(--lime)}
+.cycle-current .cycle-status{color:var(--lime)}
+.timer-clock{--timer-color:var(--lime);display:grid;place-items:center;flex:0 0 68px;width:68px;aspect-ratio:1;padding:4px;border-radius:50%;background:conic-gradient(var(--timer-color) var(--timer-progress),#394238 0);transition:background .9s linear}
+.timer-clock.urgent{--timer-color:var(--orange);animation:timer-wobble .24s ease-in-out infinite alternate}
+.timer-clock .timer{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#151914;font-size:16px}
+.timer-clock.urgent .timer{color:var(--orange)}
+.cycle-current .timer-clock{flex-basis:76px;width:76px}
+.cycle-current .timer-clock .timer{font-size:18px}
+@keyframes timer-wobble{from{transform:rotate(-2deg) translateX(-1px)}to{transform:rotate(2deg) translateX(1px)}}
+@media(max-width:900px){.cycles{grid-template-columns:1fr}.cycle-current{grid-column:auto}.cycle:not(.cycle-current){transform:none;opacity:.5}}
+@media(max-width:600px){.cycle-current{padding:20px 17px}.cycle:not(.cycle-current){padding:13px 15px}.timer-clock{flex-basis:60px;width:60px}.cycle-current .timer-clock{flex-basis:68px;width:68px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner"><a class="brand" href="#inicio" aria-label="HIIT GAME, início"><svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="Símbolo de pulso"><circle cx="20" cy="20" r="18" fill="none" stroke="#3c4737"/><path d="M4 21h8l4-10 7 19 5-12h8" fill="none" stroke="#c7ff4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">HIIT <span>GAME</span></span></a><nav class="nav" aria-label="Navegação"><a href="#metodo">Sobre</a><a href="#fases">Fases</a><a href="#seguranca">Treino</a></nav><div class="top-right"><span class="xp-pill"><span id="xpTotal">0</span> XP</span><button class="reset" id="resetBtn" type="button" title="Apaga o progresso salvo neste navegador">Reiniciar</button></div></div></header>
+<main id="inicio">
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Treine · Supere · Avance</div><h1>Seu treino.<br><span>Seu jogo.</span></h1><p class="hero-copy"><strong>HIIT GAME</strong> é uma proposta de treinamento intervalado em formato de jogo: você percorre fases, cumpre ciclos e progride conforme executa os exercícios sem quebra. A jornada combina estímulos leves, medianos e fortes em uma sequência objetiva.</p><div class="hero-actions"><a class="btn" href="#fases">Ver fases e começar ↓</a><a class="text-link" href="#metodo">Entenda como funciona</a></div></div><aside class="hero-side"><div class="side-label">A lógica do HIIT GAME</div><div class="side-definition"><b>Fase após fase.</b><br>Complete os ciclos, marque sua execução e desbloqueie o próximo desafio.</div><div class="hero-metrics"><div class="metric"><b>10</b><small>fases progressivas</small></div><div class="metric"><b>3</b><small>ciclos por fase</small></div><div class="metric"><b>30/30</b><small>segundos ativo/pausa</small></div></div></aside></div></section>
+
+<section class="intro" id="metodo"><div class="wrap"><div class="section-kicker">01 / O método</div><h2 class="section-title">O que é HIIT GAME?</h2><p class="intro-lead"><strong>HIIT</strong> é a sigla de <em>High Intensity Interval Training</em> — Treinamento Intervalado de Alta Intensidade. O método alterna estímulos intensos e curtos com períodos limitados de recuperação. No <strong>HIIT GAME</strong>, essa lógica ganha uma progressão por fases, ciclos, repetições e exercícios de intensidades variadas. O objetivo é avançar com execução completa, respeitando seu ritmo e sua condição física.</p><div class="section-kicker">Como jogar o treino</div><div class="concept-grid"><article class="concept"><span class="num">01 — FASE</span><h3>Um estágio da jornada</h3><p>Conjunto de ciclos que precisa ser concluído para liberar a próxima etapa.</p></article><article class="concept"><span class="num">02 — CICLO</span><h3>Uma sequência de exercícios</h3><p>Cada fase reúne três ciclos, com exercício, repetições e tempo definidos.</p></article><article class="concept"><span class="num">03 — TEMPO</span><h3>Ativo × recuperação</h3><p>O protocolo apresentado usa 30 segundos de exercício e 30 segundos de recuperação.</p></article><article class="concept"><span class="num">04 — QUEBRA</span><h3>Execução interrompida</h3><p>Se não completar o exercício, registre a quebra: o ciclo não avança e pode ser tentado novamente.</p></article></div><div class="difficulty"><span>Intensidade dos exercícios:</span><span class="level light">Leve</span><span class="level medium">Mediano</span><span class="level hard">Forte</span></div></div></section>
+
+<section class="progress" id="fases"><div class="wrap"><div class="progress-head"><div><div class="section-kicker">02 / Progressão</div><h2 class="section-title">A trilha de fases</h2><p class="progress-sub">Escolha a fase disponível. Conclua cada ciclo sem quebra para seguir adiante.</p></div><div class="progress-total"><b><span id="phaseProgress">0</span> / 10</b> fases concluídas</div></div>
+<div class="music-panel"><div class="music-copy"><span class="music-icon" aria-hidden="true">♫</span><span><strong>Trilha sonora do treino</strong><small id="soundStatus" aria-live="polite">Faixa MP3 no ativo e no repouso · inicia com o cronômetro</small></span></div><button type="button" class="music-toggle" id="soundToggle" aria-pressed="true" aria-label="Desativar trilha sonora">♫ Som ligado</button></div>
+<div class="xp-track" aria-label="Progresso das fases"><span id="xpBar"></span></div><div class="phase-grid" id="phaseGrid" aria-label="Fases progressivas"></div><section class="phase-detail" id="phaseDetail" aria-live="polite"></section><p class="source-note">Estrutura, nomes dos exercícios, intensidades, repetições e tempos organizados a partir do material “HIIT GAME” enviado. No cronômetro, cada repetição é apresentada como um intervalo de 30 s ativo + 30 s de recuperação — interpretação operacional da relação 30” × 30” descrita no material.</p></div></section>
+
+<section class="safety wrap" id="seguranca"><span class="safety-mark" aria-hidden="true">✳</span><span><b>Treine com segurança.</b> Este conteúdo reproduz a estrutura do material enviado e não substitui avaliação ou orientação profissional. Adapte os movimentos à sua condição física, priorize a técnica, interrompa em caso de dor, tontura ou mal-estar e procure um profissional de saúde ou educação física para orientação individual. O progresso é salvo apenas neste navegador.</span></section>
+</main>
+<footer class="foot"><div class="wrap">HIIT GAME <span aria-hidden="true">·</span> Uma fase de cada vez.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= DADOS ================= */
+const phases = [
+ {name:'Despertar',cycles:[['Polichinelo','leve',3],['Escalador','leve',3],['Skipping','leve',3]]},
+ {name:'Ativação',cycles:[['Prancha ventral alternado','mediano',4],['Pike','leve',4],['Abdominal Running','mediano',4]]},
+ {name:'Ritmo',cycles:[['Polichinelo','leve',5],['Skipping','leve',5],['Polichinelo Jump','mediano',5]]},
+ {name:'Controle',cycles:[['Agachamento','mediano',5],['Abdominal Supra','leve',5],['Mergulho','mediano',5]]},
+ {name:'Potência',cycles:[['Skipping','leve',5],['Caranguejo','mediano',5],['Agachamento Jump','forte',5]]},
+ {name:'Resistência',cycles:[['Abdominal Remador','leve',6],['Frankenstein','mediano',5],['Apoio Solo + Escalador','forte',4]]},
+ {name:'Impulso',cycles:[['Skipping','leve',7],['Caranguejo','mediano',6],['Agachamento Jump','forte',5]]},
+ {name:'Agilidade',cycles:[['Afundo','mediano',8],['Abdominal Vela','mediano',7],['Meio Burpee','forte',6]]},
+ {name:'Intensidade',cycles:[['Afundo Jump','forte',9],['Mergulho','forte',8],['Agachamento Jump','forte',7]]},
+ {name:'Desafio Burpee',cycles:[['Burpee','forte',5],['Burpee','forte',7],['Burpee','forte',10]]}
+];
+
+/* ================= ESTADO ================= */
+const STORAGE_KEY = 'hiit-game-progress';
+const initial = {xp:0, completed:[], cycle:0, bonus:false};
+let state;
+try { state = {...initial, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')}; }
+catch { state = {...initial, completed:[]}; }
+if (!Array.isArray(state.completed)) state.completed = [];
+
+let selected = Math.min(state.completed.length, 9);
+let timer = null;
+let timerState = {running:false, seconds:0, rep:1, phase:'active', finished:false};
+
+const $ = id => document.getElementById(id);
+const safeSave = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const levelClass = x => x === 'leve' ? 'light' : x === 'mediano' ? 'medium' : 'hard';
+function toast(s){ const el=$('toast'); el.textContent=s; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),2600); }
+
+/* ================= ÁUDIO =================
+   As faixas ficam na pasta audio, ao lado deste arquivo.
+*/
+const AUDIO_FILES = {active:'audio/ativo-normalizado.mp3', rest:'audio/repouso-normalizado.mp3'};
+const LABELS = {active:'Faixa ativa · intervalo ativo', rest:'Faixa de repouso · intervalo de repouso'};
+let soundEnabled = true;
+
+function makeTrack(src){
+  const a = new Audio();
+  a.preload = 'auto';
+  a.loop = true;
+  a.volume = 1;
+  a.setAttribute('playsinline','');
+  a.dataset.failed = '0';
+  a.addEventListener('error', () => { a.dataset.failed = '1'; });
+  a.src = src;
+  a.load();
+  return a;
+}
+const tracks = {active: makeTrack(AUDIO_FILES.active), rest: makeTrack(AUDIO_FILES.rest)};
+const trackFailed = k => tracks[k].dataset.failed === '1' || !!tracks[k].error;
+
+/* --- Sinais curtos do cronômetro --- */
+let actx = null;
+function getCtx(){
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    actx = new AC();
+  }
+  if (actx.state === 'suspended') actx.resume().catch(()=>{});
+  return actx;
+}
+function tone(freq, dur, type, vol, when=0){
+  const c = getCtx(); if (!c) return;
+  const t = c.currentTime + when;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function beep(freq=880){ tone(freq, 0.18, 'square', 0.08); }
+
+/* --- Controle geral --- */
+function setSoundStatus(t){ const el=$('soundStatus'); if (el) el.textContent = t; }
+
+/* Chamado no clique em "Iniciar" para habilitar os sinais do cronômetro. */
+function unlockAudio(){
+  getCtx();
+}
+
+function pauseAudio(){ tracks.active.pause(); tracks.rest.pause(); }
+function stopMusic(){
+  pauseAudio();
+  try { tracks.active.currentTime = 0; tracks.rest.currentTime = 0; } catch {}
+}
+
+function playPhaseAudio(restart=false){
+  if (!soundEnabled) { setSoundStatus('Som desligado.'); return; }
+  const key = timerState.phase;           // 'active' | 'rest'
+  const other = key === 'active' ? 'rest' : 'active';
+  const cur = tracks[key];
+  tracks[other].pause();
+  if (trackFailed(key)) {
+    setSoundStatus('Arquivo de áudio indisponível: ' + AUDIO_FILES[key]);
+    return;
+  }
+
+  if (restart) { try { cur.currentTime = 0; } catch {} }
+  setSoundStatus('Carregando faixa: ' + LABELS[key]);
+  try {
+    const p = cur.play();
+    if (p && p.then) {
+      p.then(() => {
+        if (timerState.running && timerState.phase === key) setSoundStatus(LABELS[key]);
+        else if (!timerState.running) cur.pause();
+      }).catch(err => {
+        if (!timerState.running || timerState.phase !== key) return;
+        setSoundStatus(err && err.name === 'NotAllowedError'
+          ? 'O navegador bloqueou a reprodução do áudio.'
+          : 'Não foi possível reproduzir ' + AUDIO_FILES[key] + '.');
+      });
+    } else if (timerState.running && timerState.phase === key) {
+      setSoundStatus(LABELS[key]);
+    }
+  } catch {
+    setSoundStatus('Não foi possível reproduzir ' + AUDIO_FILES[key] + '.');
+  }
+}
+
+function updateSoundButton(){
+  const b = $('soundToggle');
+  b.setAttribute('aria-pressed', String(soundEnabled));
+  b.setAttribute('aria-label', soundEnabled ? 'Desativar trilha sonora' : 'Ativar trilha sonora');
+  b.textContent = soundEnabled ? '♫ Som ligado' : '♫ Som desligado';
+}
+
+/* ================= CRONÔMETRO ================= */
+function resetTimer(){
+  if (timer) { clearInterval(timer); timer = null; }
+  stopMusic();
+  timerState = {running:false, seconds:0, rep:1, phase:'active', finished:false};
+}
+
+function startTimer(){
+  if (timerState.finished) return;
+  unlockAudio();                          // dentro do gesto do usuário
+  timerState.running = true;
+  if (!timerState.seconds) timerState.seconds = 30;
+  playPhaseAudio(false);                  // toca já ao iniciar
+  renderDetail();
+  timer = setInterval(tick, 1000);
+}
+
+function tick(){
+  timerState.seconds--;
+  if (timerState.seconds <= 0) {
+    if (timerState.phase === 'active') {
+      timerState.phase = 'rest';
+      timerState.seconds = 30;
+      beep(660);
+      playPhaseAudio(true);
+      renderDetail();
+      return;
+    } else {
+      const total = phases[selected].cycles[state.cycle][2];
+      if (timerState.rep >= total) {
+        timerState.running = false;
+        timerState.finished = true;
+        clearInterval(timer); timer = null;
+        stopMusic();
+        beep(1040);
+        setSoundStatus('Série finalizada.');
+        renderDetail();
+        return;
+      }
+      timerState.rep++;
+      timerState.phase = 'active';
+      timerState.seconds = 30;
+      beep(880);
+      playPhaseAudio(true);
+      renderDetail();
+      return;
+    }
+  }
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay(){
+  const clock = document.querySelector('.cycle-current .timer-clock');
+  if (!clock) return;
+  const display = clock.querySelector('.timer');
+  if (!display) return;
+  const progress = timerState.finished ? 100 : ((30 - timerState.seconds) / 30) * 100;
+  clock.style.setProperty('--timer-progress', progress + '%');
+  clock.classList.toggle('urgent', timerState.running && timerState.seconds <= 5);
+  display.textContent = timerState.finished ? '00:00' : '00:' + String(timerState.seconds).padStart(2,'0');
+}
+
+function pauseTimer(){
+  if (timer) { clearInterval(timer); timer = null; }
+  timerState.running = false;
+  pauseAudio();
+  setSoundStatus('Som pausado. Retome o cronômetro para continuar.');
+  renderDetail();
+}
+
+function passCycle(){
+  if (!timerState.finished) return;
+  state.cycle++;
+  resetTimer();
+  if (state.cycle >= 3) {
+    state.completed.push(selected);
+    state.cycle = 0;
+    state.xp += 100;
+    selected = Math.min(state.completed.length, 9);
+    safeSave(); render();
+    const currentCycle = document.querySelector('.cycle-current');
+    if (currentCycle) currentCycle.scrollIntoView({behavior:'smooth',block:'center'});
+    toast('Fase concluída · +100 XP');
+  } else {
+    safeSave(); render();
+    const currentCycle = document.querySelector('.cycle-current');
+    if (currentCycle) currentCycle.scrollIntoView({behavior:'smooth',block:'center'});
+    toast('Ciclo concluído · próximo ciclo liberado');
+  }
+}
+
+/* ================= RENDER ================= */
+const phaseUnlocked = i => i <= state.completed.length;
+
+function render(){
+  $('xpTotal').textContent = state.xp;
+  $('phaseProgress').textContent = state.completed.length;
+  $('xpBar').style.width = (state.completed.length * 10) + '%';
+
+  let cards = phases.map((p,i) => {
+    const done = state.completed.includes(i), locked = !phaseUnlocked(i);
+    return `<button type="button" class="phase-card ${i===selected?'selected ':''}${done?'complete ':''}${locked?'locked':''}" data-phase="${i}" ${locked?'disabled':''} aria-pressed="${i===selected}"><span class="phase-index">Fase ${String(i+1).padStart(2,'0')} <span>${locked?'🔒':done?'✓':i===selected?'EM JOGO':'DISPONÍVEL'}</span></span><span class="phase-name">${esc(p.name)}</span><span class="phase-meta">${p.cycles.length} ciclos · ${p.cycles.map(c=>c[2]).join(' / ')} rep.</span><span class="phase-mark">${String(i+1).padStart(2,'0')}</span></button>`;
+  }).join('');
+  cards += `<button type="button" class="phase-card bonus-card ${selected===10?'selected':''}" data-phase="10" ${state.completed.length<5?'disabled':''} aria-pressed="${selected===10}"><span class="phase-index">Fase bônus <span>${state.completed.length<5?'🔒':state.bonus?'✓':'EXTRA'}</span></span><span class="phase-name">HIIT de corrida</span><span class="phase-meta">Desafio complementar · pista</span><span class="phase-mark">＋</span></button>`;
+  $('phaseGrid').innerHTML = cards;
+
+  document.querySelectorAll('.phase-card:not(:disabled)').forEach(b =>
+    b.addEventListener('click', () => { selected = Number(b.dataset.phase); resetTimer(); render(); }));
+  renderDetail();
+}
+
+function renderDetail(){
+  if (selected === 10) {
+    $('phaseDetail').innerHTML = `<div class="detail-top"><div><div class="section-kicker">DESAFIO COMPLEMENTAR</div><h3>Fase bônus · HIIT de corrida</h3><p>Disponível após a conclusão da Fase 5. Uma etapa extra, fora da trilha principal.</p></div></div><div class="bonus-note"><div class="bonus-icon" aria-hidden="true">↗</div><div><h4>Corrida intervalada · pista</h4><p><b>Tempo:</b> 20 min (10 min ativo + 10 min passivo) · <b>10 voltas</b><br><b>Ativo:</b> 1 min — 230 m · <b>Passivo:</b> 1 min — 100 m</p><div style="margin-top:13px"><button type="button" id="bonusBtn" class="small-btn go">${state.bonus?'Desafio bônus concluído ✓':'Marcar desafio como concluído'}</button></div></div></div>`;
+    $('bonusBtn').addEventListener('click', () => {
+      if (!state.bonus) { state.bonus = true; state.xp += 150; safeSave(); render(); toast('Desafio bônus concluído · +150 XP'); }
+    });
+    return;
+  }
+
+  const p = phases[selected];
+  const isCurrent = selected === state.completed.length;
+  const passed = state.completed.includes(selected);
+
+  const cycleOrder = p.cycles.map((_,i) => i);
+  if (isCurrent && !passed) {
+    cycleOrder.sort((a,b) => a === state.cycle ? -1 : b === state.cycle ? 1 : a - b);
+  }
+  const html = cycleOrder.map(i => {
+    const c = p.cycles[i];
+    const done = passed || (isCurrent && i < state.cycle);
+    const active = isCurrent && i === state.cycle && !passed;
+    const ts = active ? timerState : {running:false, seconds:0, rep:1, phase:'active', finished:false};
+    const label = done ? 'CICLO CONCLUÍDO' : active ? (ts.finished ? 'INTERVALOS COMPLETOS' : ts.running ? 'EM ANDAMENTO' : 'CICLO ATUAL') : 'PRÓXIMO CICLO';
+    const progress = ts.finished ? 100 : ts.seconds ? ((30 - ts.seconds) / 30) * 100 : 0;
+    const controls = active ? `<div class="cycle-ctl"><div class="timer-label">${ts.finished?'SÉRIE FINALIZADA':ts.running?(ts.phase==='active'?'ATIVO · MOVIMENTE-SE':'RECUPERAÇÃO · RESPIRE'):'PRONTO PARA COMEÇAR'}${ts.running||ts.seconds&&!ts.finished?` · REP ${ts.rep}/${c[2]}`:''}</div><div class="timer-row"><span class="timer-clock ${ts.running&&ts.seconds<=5?'urgent':''}" style="--timer-progress:${progress}%"><span class="timer">${ts.finished?'00:00':`00:${String(ts.seconds).padStart(2,'0')}`}</span></span><div class="mini-actions">${ts.running?'<button type="button" class="small-btn" id="pauseBtn">Pausar</button>':ts.finished?'':`<button type="button" class="small-btn go" id="startBtn">${ts.seconds?'Retomar':'Iniciar'}</button>`}${ts.seconds&&!ts.finished&&!ts.running?'<button type="button" class="small-btn" id="restartTimer">Refazer</button>':''}</div></div>${ts.finished?'<div class="cycle-result"><button type="button" class="small-btn go" id="passBtn">Concluí sem quebra</button><button type="button" class="small-btn" id="breakBtn">Houve quebra</button></div>':''}</div>` : '';
+    return `<article class="cycle ${active?'cycle-current':''}"><div class="cycle-head"><h4>Ciclo ${i+1}</h4><span class="cycle-status ${done?'done':''}">${label}</span></div><div class="cycle-exercise">${esc(c[0])}</div><span class="level ${levelClass(c[1])} cycle-level">${esc(c[1])}</span><div class="cycle-stats"><span><small>REPETIÇÕES</small><b>${c[2]}</b></span><span><small>INTERVALO</small><b>30” ativo × 30” pausa</b></span></div>${controls}</article>`;
+  }).join('');
+
+  const foot = passed
+    ? '<span><strong>Fase concluída.</strong> Você pode rever os ciclos ou escolher a próxima fase.</span>'
+    : isCurrent
+      ? `<span>${state.cycle===0?'Complete os 3 ciclos sem quebra para avançar.':`Ciclo ${state.cycle+1} de 3 · o progresso desta fase continua salvo.`}</span><span>Recompensa da fase: <strong>+100 XP</strong></span>`
+      : '<span>Fase ainda bloqueada.</span>';
+
+  $('phaseDetail').innerHTML = `<div class="detail-top"><div><div class="section-kicker">${passed?'FASE CONCLUÍDA':`FASE ${String(selected+1).padStart(2,'0')}`}</div><h3>${esc(p.name)}</h3><p>${passed?'Revise os exercícios desta etapa.':isCurrent?'Três ciclos. Faça cada intervalo no seu ritmo, sem sacrificar a técnica.':'Conteúdo da fase.'}</p></div><span class="level ${selected<2?'light':selected<5?'medium':'hard'}">${selected<2?'progressão leve':selected<5?'progressão mediana':'progressão intensa'}</span></div><div class="cycles">${html}</div><div class="phase-foot">${foot}</div>`;
+
+  if (!isCurrent || passed) return;
+  const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  on('startBtn', startTimer);
+  on('pauseBtn', pauseTimer);
+  on('restartTimer', () => { resetTimer(); renderDetail(); });
+  on('passBtn', passCycle);
+  on('breakBtn', () => { resetTimer(); renderDetail(); toast('Quebra registrada. Repita este ciclo quando estiver pronto.'); });
+}
+
+/* ================= EVENTOS GLOBAIS ================= */
+$('resetBtn').addEventListener('click', () => {
+  if (!confirm('Apagar todo o progresso salvo neste navegador?')) return;
+  state = {...initial, completed:[]};
+  selected = 0;
+  resetTimer(); safeSave(); render();
+  toast('Progresso reiniciado');
+});
+
+$('soundToggle').addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  updateSoundButton();
+  if (!soundEnabled) { pauseAudio(); setSoundStatus('Som desligado.'); }
+  else if (timerState.running) playPhaseAudio(false);
+  else setSoundStatus('Som ligado. Inicie o cronômetro para ouvir.');
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && timerState.running) pauseTimer();
+});
+
+updateSoundButton();
+render();
+})();
+</script>
+</body>
+</html>
