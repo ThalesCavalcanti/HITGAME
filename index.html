@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101210">
 <meta name="description" content="Conheça o HIIT GAME: entenda o método e avance por dez fases progressivas, ciclos e desafios.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-G63EFK/dDeKkTu4ORVg2w6fCWtMocF+wjjnOeMkUfzk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'sha256-T4idVZ/0Rl7fq8Ssi1fSo6k6A4hcGlSPotjTWx2biT0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>HIIT GAME — Treine. Supere. Avance.</title>
 <style>
 :root{--bg:#101210;--surface:#191d19;--surface2:#202620;--line:#303830;--ink:#f3f5ef;--muted:#a7b0a3;--lime:#c7ff4a;--lime2:#98c92d;--orange:#ff9c68;--display:'Space Grotesk','Segoe UI',system-ui,sans-serif;--body:'DM Sans','Segoe UI',system-ui,sans-serif;--radius:18px}
@@ -82,8 +82,8 @@ catch { state = {...initial, completed:[]}; }
 if (!Array.isArray(state.completed)) state.completed = [];
 
 let selected = Math.min(state.completed.length, 9);
-let timer = null;
-let timerState = {running:false, seconds:0, rep:1, phase:'active', finished:false};
+let timer = null, countdownTimer = null, countdownRequest = 0;
+let timerState = {running:false, seconds:0, rep:1, phase:'active', finished:false, countdown:0, preparing:false, whistling:false};
 
 const $ = id => document.getElementById(id);
 const safeSave = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
@@ -94,12 +94,12 @@ function toast(s){ const el=$('toast'); el.textContent=s; el.classList.add('show
 /* ================= ÁUDIO =================
    As faixas ficam na pasta audio, ao lado deste arquivo.
 */
-const AUDIO_FILES = {active:'audio/ativo-normalizado.mp3', rest:'audio/repouso-normalizado.mp3'};
+const AUDIO_FILES = {active:'audio/ativo-normalizado.mp3', rest:'audio/repouso-normalizado.mp3', whistle:'audio/Whistle Sound Effect 4.mp3'};
 const LABELS = {active:'Faixa ativa · intervalo ativo', rest:'Faixa de repouso · intervalo de repouso'};
 let soundEnabled = true;
-let bufferSource = null, bufferRequest = 0, phaseAudioRequest = 0;
-const audioBuffers = {active:null, rest:null};
-const audioBufferLoads = {active:null, rest:null};
+let bufferSource = null, whistleSource = null, bufferRequest = 0, phaseAudioRequest = 0;
+const audioBuffers = {active:null, rest:null, whistle:null};
+const audioBufferLoads = {active:null, rest:null, whistle:null};
 
 function makeTrack(src){
   const a = new Audio();
@@ -174,6 +174,34 @@ function stopBufferTrack(){
   }
 }
 
+function stopWhistle(){
+  if (!whistleSource) return;
+  const source = whistleSource;
+  whistleSource = null;
+  source.stop();
+  source.disconnect();
+}
+
+function playWhistle(){
+  const ctx = getCtx();
+  if (!ctx) return Promise.reject(new Error('Web Audio API indisponível.'));
+  return loadAudioBuffer('whistle').then(buffer => {
+    const play = () => new Promise(resolve => {
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      source.onended = () => {
+        source.disconnect();
+        if (whistleSource === source) whistleSource = null;
+        resolve();
+      };
+      whistleSource = source;
+      source.start();
+    });
+    return ctx.state === 'suspended' ? ctx.resume().then(play) : play();
+  });
+}
+
 function playBufferTrack(key, isCurrent){
   stopBufferTrack();
   const request = bufferRequest;
@@ -215,6 +243,7 @@ function pauseAudio(){
   tracks.active.pause();
   tracks.rest.pause();
   stopBufferTrack();
+  stopWhistle();
 }
 function stopMusic(){
   pauseAudio();
@@ -266,16 +295,87 @@ function updateSoundButton(){
 /* ================= CRONÔMETRO ================= */
 function resetTimer(){
   if (timer) { clearInterval(timer); timer = null; }
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+  countdownRequest++;
   stopMusic();
-  timerState = {running:false, seconds:0, rep:1, phase:'active', finished:false};
+  timerState = {running:false, seconds:0, rep:1, phase:'active', finished:false, countdown:0, preparing:false, whistling:false};
+}
+
+function startActiveCountdown(){
+  if (timer) { clearInterval(timer); timer = null; }
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+  const request = ++countdownRequest;
+  timerState.running = true;
+  timerState.seconds = 0;
+  timerState.countdown = 0;
+  timerState.preparing = true;
+  timerState.whistling = false;
+  pauseAudio();
+  setSoundStatus('Preparando apito.');
+  renderDetail();
+
+  loadAudioBuffer('whistle').then(() => {
+    if (request !== countdownRequest || !timerState.running || timerState.phase !== 'active') return;
+    timerState.preparing = false;
+    timerState.countdown = 3;
+    beep(880);
+    setSoundStatus('Início em 3.');
+    renderDetail();
+    countdownTimer = setInterval(() => {
+      if (request !== countdownRequest || !timerState.running || timerState.phase !== 'active') {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        return;
+      }
+      timerState.countdown--;
+      if (timerState.countdown > 0) {
+        beep(timerState.countdown === 2 ? 660 : 880);
+        setSoundStatus('Início em ' + timerState.countdown + '.');
+        updateTimerDisplay();
+        return;
+      }
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+      timerState.whistling = true;
+      setSoundStatus('Apito de início.');
+      updateTimerDisplay();
+      playWhistle().then(() => {
+        if (request !== countdownRequest || !timerState.running || timerState.phase !== 'active') return;
+        timerState.whistling = false;
+        timerState.seconds = 30;
+        playPhaseAudio(true);
+        timer = setInterval(tick, 1000);
+        updateTimerDisplay();
+      }).catch(() => {
+        if (request !== countdownRequest || !timerState.running) return;
+        timerState.running = false;
+        timerState.whistling = false;
+        setSoundStatus('Não foi possível tocar o apito. Tente iniciar novamente.');
+        renderDetail();
+      });
+    }, 1000);
+  }).catch(() => {
+    if (request !== countdownRequest || !timerState.running) return;
+    timerState.running = false;
+    timerState.preparing = false;
+    setSoundStatus('Não foi possível carregar o apito. Verifique a conexão e tente novamente.');
+    renderDetail();
+  });
 }
 
 function startTimer(){
   if (timerState.finished) return;
-  unlockAudio();                          // dentro do gesto do usuário
+  unlockAudio();
+  if (timerState.phase === 'active' && !timerState.seconds) {
+    startActiveCountdown();
+    return;
+  }
   timerState.running = true;
+  timerState.countdown = 0;
+  timerState.preparing = false;
+  timerState.whistling = false;
   if (!timerState.seconds) timerState.seconds = 30;
-  playPhaseAudio(false);                  // toca já ao iniciar
+  playPhaseAudio(false);
   renderDetail();
   timer = setInterval(tick, 1000);
 }
@@ -286,6 +386,9 @@ function tick(){
     if (timerState.phase === 'active') {
       timerState.phase = 'rest';
       timerState.seconds = 30;
+      timerState.countdown = 0;
+      timerState.preparing = false;
+      timerState.whistling = false;
       beep(660);
       playPhaseAudio(true);
       renderDetail();
@@ -304,10 +407,8 @@ function tick(){
       }
       timerState.rep++;
       timerState.phase = 'active';
-      timerState.seconds = 30;
-      beep(880);
-      playPhaseAudio(true);
-      renderDetail();
+      timerState.seconds = 0;
+      startActiveCountdown();
       return;
     }
   }
@@ -319,15 +420,25 @@ function updateTimerDisplay(){
   if (!clock) return;
   const display = clock.querySelector('.timer');
   if (!display) return;
-  const progress = timerState.finished ? 100 : ((30 - timerState.seconds) / 30) * 100;
+  const progress = timerState.finished ? 100 : timerState.countdown || timerState.preparing || timerState.whistling ? 0 : ((30 - timerState.seconds) / 30) * 100;
   clock.style.setProperty('--timer-progress', progress + '%');
-  clock.classList.toggle('urgent', timerState.running && timerState.seconds <= 5);
-  display.textContent = timerState.finished ? '00:00' : '00:' + String(timerState.seconds).padStart(2,'0');
+  clock.classList.toggle('urgent', timerState.running && !timerState.countdown && !timerState.preparing && !timerState.whistling && timerState.seconds <= 5);
+  display.textContent = timerState.preparing || timerState.whistling ? '...' : timerState.countdown ? String(timerState.countdown) : timerState.finished ? '00:00' : '00:' + String(timerState.seconds).padStart(2,'0');
+  const label = document.querySelector('.cycle-current .timer-label');
+  if (label) {
+    const text = timerState.preparing ? 'PREPARANDO APITO' : timerState.countdown ? 'COMEÇA EM ' + timerState.countdown : timerState.whistling ? 'APITO DE INÍCIO' : timerState.finished ? 'SÉRIE FINALIZADA' : timerState.running ? (timerState.phase === 'active' ? 'ATIVO · MOVIMENTE-SE' : 'RECUPERAÇÃO · RESPIRE') : 'PRONTO PARA COMEÇAR';
+    label.textContent = text + (timerState.running || timerState.seconds && !timerState.finished ? ' · REP ' + timerState.rep + '/' + phases[selected].cycles[state.cycle][2] : '');
+  }
 }
 
 function pauseTimer(){
   if (timer) { clearInterval(timer); timer = null; }
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+  countdownRequest++;
   timerState.running = false;
+  timerState.countdown = 0;
+  timerState.preparing = false;
+  timerState.whistling = false;
   pauseAudio();
   setSoundStatus('Som pausado. Retome o cronômetro para continuar.');
   renderDetail();
@@ -395,10 +506,13 @@ function renderDetail(){
     const c = p.cycles[i];
     const done = passed || (isCurrent && i < state.cycle);
     const active = isCurrent && i === state.cycle && !passed;
-    const ts = active ? timerState : {running:false, seconds:0, rep:1, phase:'active', finished:false};
+    const ts = active ? timerState : {running:false, seconds:0, rep:1, phase:'active', finished:false, countdown:0, preparing:false, whistling:false};
     const label = done ? 'CICLO CONCLUÍDO' : active ? (ts.finished ? 'INTERVALOS COMPLETOS' : ts.running ? 'EM ANDAMENTO' : 'CICLO ATUAL') : 'PRÓXIMO CICLO';
-    const progress = ts.finished ? 100 : ts.seconds ? ((30 - ts.seconds) / 30) * 100 : 0;
-    const controls = active ? `<div class="cycle-ctl"><div class="timer-label">${ts.finished?'SÉRIE FINALIZADA':ts.running?(ts.phase==='active'?'ATIVO · MOVIMENTE-SE':'RECUPERAÇÃO · RESPIRE'):'PRONTO PARA COMEÇAR'}${ts.running||ts.seconds&&!ts.finished?` · REP ${ts.rep}/${c[2]}`:''}</div><div class="timer-row"><span class="timer-clock ${ts.running&&ts.seconds<=5?'urgent':''}" style="--timer-progress:${progress}%"><span class="timer">${ts.finished?'00:00':`00:${String(ts.seconds).padStart(2,'0')}`}</span></span><div class="mini-actions">${ts.running?'<button type="button" class="small-btn" id="pauseBtn">Pausar</button>':ts.finished?'':`<button type="button" class="small-btn go" id="startBtn">${ts.seconds?'Retomar':'Iniciar'}</button>`}${ts.seconds&&!ts.finished&&!ts.running?'<button type="button" class="small-btn" id="restartTimer">Refazer</button>':''}</div></div>${ts.finished?'<div class="cycle-result"><button type="button" class="small-btn go" id="passBtn">Concluí sem quebra</button><button type="button" class="small-btn" id="breakBtn">Houve quebra</button></div>':''}</div>` : '';
+    const progress = ts.finished ? 100 : ts.countdown || ts.preparing || ts.whistling ? 0 : ts.seconds ? ((30 - ts.seconds) / 30) * 100 : 0;
+    const timerLabel = ts.preparing ? 'PREPARANDO APITO' : ts.countdown ? `COMEÇA EM ${ts.countdown}` : ts.whistling ? 'APITO DE INÍCIO' : ts.finished ? 'SÉRIE FINALIZADA' : ts.running ? (ts.phase === 'active' ? 'ATIVO · MOVIMENTE-SE' : 'RECUPERAÇÃO · RESPIRE') : 'PRONTO PARA COMEÇAR';
+    const timerValue = ts.preparing || ts.whistling ? '...' : ts.countdown ? String(ts.countdown) : ts.finished ? '00:00' : `00:${String(ts.seconds).padStart(2,'0')}`;
+    const urgent = ts.running && !ts.countdown && !ts.preparing && !ts.whistling && ts.seconds <= 5;
+    const controls = active ? `<div class="cycle-ctl"><div class="timer-label">${timerLabel}${ts.running||ts.seconds&&!ts.finished?` · REP ${ts.rep}/${c[2]}`:''}</div><div class="timer-row"><span class="timer-clock ${urgent?'urgent':''}" style="--timer-progress:${progress}%"><span class="timer">${timerValue}</span></span><div class="mini-actions">${ts.running?'<button type="button" class="small-btn" id="pauseBtn">Pausar</button>':ts.finished?'':`<button type="button" class="small-btn go" id="startBtn">${ts.seconds?'Retomar':'Iniciar'}</button>`}${ts.seconds&&!ts.finished&&!ts.running?'<button type="button" class="small-btn" id="restartTimer">Refazer</button>':''}</div></div>${ts.finished?'<div class="cycle-result"><button type="button" class="small-btn go" id="passBtn">Concluí sem quebra</button><button type="button" class="small-btn" id="breakBtn">Houve quebra</button></div>':''}</div>` : '';
     return `<article class="cycle ${active?'cycle-current':''}"><div class="cycle-head"><h4>Ciclo ${i+1}</h4><span class="cycle-status ${done?'done':''}">${label}</span></div><div class="cycle-exercise">${esc(c[0])}</div><span class="level ${levelClass(c[1])} cycle-level">${esc(c[1])}</span><div class="cycle-stats"><span><small>REPETIÇÕES</small><b>${c[2]}</b></span><span><small>INTERVALO</small><b>30” ativo × 30” pausa</b></span></div>${controls}</article>`;
   }).join('');
 
